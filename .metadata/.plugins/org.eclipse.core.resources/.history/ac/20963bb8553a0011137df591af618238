@@ -1,0 +1,40 @@
+package collectionFramework;
+import java.util.ArrayList;
+public class Arraylist1 {
+
+
+		
+		public static void main(String[] args) {
+			ArrayList<Byte> a=new ArrayList<Byte>();
+			//Add
+			a.add((byte) 2);
+	    	a.add((byte) 3);
+	    	a.add((byte) 6);
+			System.out.println(a);
+			
+			//Get
+			System.out.println(al.get(0));
+			
+			
+			//Size
+			System.out.println(al.size());
+			
+			//Remove
+			al.remove(1);
+			System.out.println(al);
+			
+			//Contains
+			System.out.println(al.contains((byte) 7));
+			
+			//isEmpty
+			System.out.println(al.isEmpty());
+			
+			//Clear
+			al.clear();
+			System.out.println(al);
+		
+			
+		}
+
+	}
+}

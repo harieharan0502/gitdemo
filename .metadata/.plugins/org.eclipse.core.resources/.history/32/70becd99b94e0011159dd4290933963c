@@ -1,0 +1,54 @@
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.util.Scanner;
+
+public class EmpDelete {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String url = "jdbc:mysql://localhost:3306/emp";
+        String user = "root";
+        String password = "root";
+
+        try {
+
+            // Get employee ID from user
+            System.out.print("Enter Employee ID to delete: ");
+            int id = sc.nextInt();
+
+            // Delete query
+            String query = "DELETE FROM empdetails WHERE id = ?";
+
+            // Load driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Create connection
+            Connection con = DriverManager.getConnection(url, user, password);
+
+            // Prepare statement
+            PreparedStatement ps = con.prepareStatement(query);
+
+            // Set value
+            ps.setInt(1, id);
+
+            // Execute delete
+            int rows = ps.executeUpdate();
+
+            if (rows > 0) {
+                System.out.println("Employee record deleted successfully!");
+            } else {
+                System.out.println("Employee ID not found.");
+            }
+
+            // Close resources
+            con.close();
+            sc.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

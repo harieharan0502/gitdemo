@@ -1,0 +1,25 @@
+package fibonacci;
+
+import java.util.Scanner;
+
+public class FibbonacciSeries {
+
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Enter the strating value:");
+		int num1=sc.nextInt();
+		System.out.println("Enter the ending value:");
+		int num2=sc.nextInt();
+		int num3=0;
+		int i=1;
+		
+		
+		while(i<=10){
+			num3=num1+num2;
+			num1=num2;
+			num2=num3;
+			System.out.println(num1);
+		}
+	}
+
+}
